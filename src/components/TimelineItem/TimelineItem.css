@@ -1,0 +1,179 @@
+﻿.timeline-item {
+  position: absolute;
+  height: 36px;
+  border-radius: 6px;
+  cursor: grab;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  user-select: none;
+  min-width: 100px;
+}
+
+.timeline-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.timeline-item--dragging {
+  cursor: grabbing;
+  opacity: 0.8;
+  transform: rotate(2deg);
+  z-index: 1000;
+}
+
+.timeline-item--editing {
+  z-index: 20;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.timeline-item__content {
+  flex: 1;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.timeline-item__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.timeline-item__name:hover {
+  text-decoration: underline;
+}
+
+.timeline-item__name-input {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f2937;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 2px 6px;
+  outline: none;
+  width: 100%;
+  line-height: 1.2;
+}
+
+.timeline-item__name-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.timeline-item__dates {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timeline-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.timeline-item:hover .timeline-item__actions {
+  opacity: 1;
+}
+
+.timeline-item__edit,
+.timeline-item__delete {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.timeline-item__edit:hover {
+  background: rgba(59, 130, 246, 0.8);
+  transform: scale(1.1);
+}
+
+.timeline-item__delete:hover {
+  background: rgba(239, 68, 68, 0.8);
+  transform: scale(1.1);
+}
+
+.timeline-item__edit:active,
+.timeline-item__delete:active {
+  transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .timeline-item {
+    height: 40px;
+    min-width: 80px;
+  }
+  
+  .timeline-item__content {
+    padding: 4px 8px;
+  }
+  
+  .timeline-item__name {
+    font-size: 12px;
+  }
+  
+  .timeline-item__dates {
+    font-size: 9px;
+  }
+  
+  .timeline-item__actions {
+    margin-right: 2px;
+    opacity: 1; /* Always visible on mobile */
+  }
+  
+  .timeline-item__edit,
+  .timeline-item__delete {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+}
+
+/* Improved accessibility */
+.timeline-item__edit:focus,
+.timeline-item__delete:focus {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+/* Better visual hierarchy for actions */
+.timeline-item__edit {
+  font-size: 11px;
+}
+
+.timeline-item__delete {
+  font-size: 14px;
+}
